@@ -1,6 +1,5 @@
-# Philosophy behind MetaKSSD
 
-## Thinking of a Sequence as a k-mer Set
+## a. Thinking of a Sequence as a k-mer Set
 
 Given a sequence of length \( l \), all its k-mers—substrings of length \( k \) (where \( k < l \))—form a set. Basic mathematical set operations, such as union (\( \cup \)), intersection (\( \cap \)), subtraction (\( - \)), and cardinality (\( | \cdot | \)), can then be applied. From these operations, a series of metrics, including the Jaccard index, Containment index, Mash distance, AAF distance, and Containment ANI, between sequences \( A \) and \( B \), can be derived:
 
@@ -12,7 +11,7 @@ Given a sequence of length \( l \), all its k-mers—substrings of length \( k \
 
 This thought forms the foundation of alignment-free sequence comparison methods[^5], but it is often overlooked by many bioinformatics researchers, as alignment is typically the first approach considered in sequence comparison.
 
-## Sketch Preserves the Metrics of k-mer Set
+## b. Sketch Preserves the Metrics of k-mer Set
 
 A sketch is a downsampled k-mer set that preserves the original set’s metrics. If <code>S(A)</code> and <code>S(B)</code> are sketches from k-mer sets <code>A</code> and <code>B</code>, respectively, then the sketches should satisfy:
 
@@ -24,7 +23,7 @@ Downsampling strategies should be carefully designed to meet these criteria, as 
 
 Using sketches, which are significantly reduced in size, to estimate metrics such as the Jaccard or Containment index is much more computationally efficient compared to using full k-mer sets, which are themselves already faster than alignment-based methods.
 
-## Order Interchangeability of KSSD Sketching and Set Operations
+## c. Order Interchangeability of KSSD Sketching and Set Operations
 
 k-mer space <code>S</code> is the set of all possible strings of length <code>k</code> defined over an alphabet set <code>Σ</code>. Specifically, for DNA sequences, where <code>Σ = {A, C, G, T}</code> and <code>|Σ| = 4</code>, the cardinality of <code>S</code> is <code>|S| = 4<sup>k</sup></code>. A k-mer subspace <code>s</code> is downsampled from the k-mer space <code>S</code>. The downsampling rate can be controlled, and by default, MetaKSSD uses a subspace <code>s</code> with cardinality <code>|s|</code> that is only <code>1/4096</code> of <code>|S|</code>.
 
