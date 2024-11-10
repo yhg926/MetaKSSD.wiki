@@ -1,3 +1,4 @@
+# Philosophy behind MetaKSSD
 
 ## a. Thinking of a Sequence as a k-mer Set
 
