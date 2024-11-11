@@ -23,7 +23,7 @@ Downsampling strategies should be carefully designed to meet these criteria, as 
 
 Using sketches, which are significantly reduced in size, to estimate metrics such as the Jaccard or Containment index is much more computationally efficient compared to using full k-mer sets, which are themselves already faster than alignment-based methods.
 
-## c. Order Interchangeability of KSSD Sketching and Set Operations
+## c. The order of KSSD sketching and set operations is mutually interchangeable
 
 k-mer space <code>S</code> is the set of all possible strings of length <code>k</code> defined over an alphabet set <code>Σ</code>. Specifically, for DNA sequences, where <code>Σ = {A, C, G, T}</code> and <code>|Σ| = 4</code>, the cardinality of <code>S</code> is <code>|S| = 4<sup>k</sup></code>. A k-mer subspace <code>s</code> is downsampled from the k-mer space <code>S</code>. The downsampling rate can be controlled, and by default, MetaKSSD uses a subspace <code>s</code> with cardinality <code>|s|</code> that is only <code>1/4096</code> of <code>|S|</code>.
 
