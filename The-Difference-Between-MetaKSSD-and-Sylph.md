@@ -1,4 +1,3 @@
-## The Difference Between MetaKSSD and Sylph
 
 MetaKSSD is similar to a very recent metagenomic profiling method, Sylph, in that both employ genome sketching techniques to boost profiling speed. However, the underlying mechanisms for abundance estimation in the two tools differ significantly. Unlike MetaKSSD, as well as MetaPhlAn and mOTUs, Sylph does not use species-specific markers for abundance estimation. Instead, it aims to assign abundances to GTDB species representative genomes with greater than 95% average nucleotide identity (ANI)—a commonly accepted species boundary. While this approach is theoretically sound, there is a key weakness in the technique.
 
