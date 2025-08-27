@@ -89,6 +89,43 @@ sylph profile v0.3-c200-gtdb-r214.syldb simulation_data.fastq
 
 ---
 
+
+When two closely related species co-exists in a sample, the Sylph tend to be biased on certain configurations, e.g. when a metagenomic component genome has ANI with its representative genome lower while with higher relative abundance, comparing with its sister species counterpart, the sylph estimation tend to underesitmate this species,and overestimate its sister species counterpart (Table.2). MetaKSSD results,though may inlucde a bit of noise, the overall estimation is much better.        
+
+### Table 2. MetaKSSD Versus Sylph when two closely related species co-exists
+
+  | Species | Klebsiella michiganensis | Klebsiella grimontii | Simulation pars
+-- | -- | -- | -- | --
+  | Species representative ID | GCA_002925905.1 | GCF_900200035.1 |  
+  | ANI of two Species representatives | 93.93 | 93.93 | frag size=500
+  | Genome ID | GCF_019378655.1 | GCF_020116755.1 | Read Length (RL) = 150
+  | ANI to species representative | 99.27 | 97.09 |  
+  | Genome size(GZ) | 6344682 | 6000464 |  
+  | Num of contigs(C) | 1 | 84 |  
+  | Genome size corrected (frag size=500 ) | 6344183 | 5958548 | GZ-C(fs-1)
+Test 1 | Num of reads pair (N) | 1.00E+06 | 1.00E+06 | N= correctedGZ*COV/(2*RL) ?
+  | Relative abundances | 0.5 | 0.5 |  
+  | Sylph | 0.58 | 0.41 |  
+  | MetaKSSD | 0.5 | 0.49 | wgsim -h -1 150 genomes/GCF_019378655.1_ASM1937865v1_genomic.fna GCF_019378655.1.fq 2&>1
+Test 2 | Num of reads pair (N) | 4.00E+05 | 1.60E+06 | wgsim -h -1 150 genomes/GCF_020116755.1_ASM2011675v1_genomic.fna GCF_020116755.1.fq  2&>2
+  | Relative abundances | 0.2 | 0.8 | cat GCF_019378655.1.fq GCF_020116755.1.fq > tmp.fq
+  | Sylph | 0.33 | 0.67 | sylph profile gtdb-r226-c200-dbv1.syldb tmp.fq
+  | MetaKSSD | 0.21 | 0.75 | run_profiling.sh ../GTDBr226_genomes_L3K11_sketch_markerdb tmp.fq
+Test3 | Num of reads pair (N) | 8.00E+05 | 1.20E+06 |  
+  | Relative abundances | 0.4 | 0.6 |  
+  | Sylph | 0.51 | 0.49 |  
+  | MetaKSSD | 0.41 | 0.59 |  
+Test4 | Num of reads pair (N) | 1.20E+06 | 8.00E+05 |  
+  | Relative abundances | 0.6 | 0.4 |  
+  | Sylph | 0.65 | 0.35 |  
+  | MetaKSSD | 0.63 | 0.37 |  
+Test5 | Num of reads pair (N) | 1.60E+06 | 4.00E+05 |  
+  | Relative abundances | 0.8 | 0.2 |  
+  | Sylph | 0.82 | 0.18 |  
+  | MetaKSSD | 0.78 | 0.2 |  
+
+
+
 ### References
 
 [^1]: Shaw, J. & Yu, Y. W. *Rapid species-level metagenome profiling and containment estimation with Sylph*. Nat Biotechnol (2024). https://doi.org/10.1038/s41587-024-02412-y  
