@@ -103,11 +103,11 @@ When two closely related species co-exists in a sample, Sylph tend to be biased 
   | Genome size(GZ) | 6344682 | 6000464 |  
   | Num of contigs(C) | 1 | 84 |  
   | Genome size corrected (frag size=500 ) | 6344183 | 5958548 | GZ-C(fs-1)
-Test 1 | Num of reads pair (N) | 1.00E+06 | 1.00E+06 | N= correctedGZ*COV/(2*RL) ?
+Test1 | Num of reads pair (N) | 1.00E+06 | 1.00E+06 | N= correctedGZ*COV/(2*RL) ?
   | Relative abundances | 0.5 | 0.5 |  
   | Sylph | 0.58 | 0.41 |  
   | MetaKSSD | 0.5 | 0.49 | wgsim -h -1 150 genomes/GCF_019378655.1_ASM1937865v1_genomic.fna GCF_019378655.1.fq 2&>1
-Test 2 | Num of reads pair (N) | 4.00E+05 | 1.60E+06 | wgsim -h -1 150 genomes/GCF_020116755.1_ASM2011675v1_genomic.fna GCF_020116755.1.fq  2&>2
+Test2 | Num of reads pair (N) | 4.00E+05 | 1.60E+06 | wgsim -h -1 150 genomes/GCF_020116755.1_ASM2011675v1_genomic.fna GCF_020116755.1.fq  2&>2
   | Relative abundances | 0.2 | 0.8 | cat GCF_019378655.1.fq GCF_020116755.1.fq > tmp.fq
   | Sylph | 0.33 | 0.67 | sylph profile gtdb-r226-c200-dbv1.syldb tmp.fq
   | MetaKSSD | 0.21 | 0.75 | run_profiling.sh ../GTDBr226_genomes_L3K11_sketch_markerdb tmp.fq
