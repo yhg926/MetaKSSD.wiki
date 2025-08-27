@@ -97,7 +97,7 @@ When two closely related species co-exists in a sample, Sylph tend to be biased 
   | Species | Klebsiella michiganensis | Klebsiella grimontii | Simulation pars
 -- | -- | -- | -- | --
   | Species representative ID | GCA_002925905.1 | GCF_900200035.1 |  
-  | ANI of two Species representatives | 93.93 | 93.93 | frag size=500
+  | ANI between two Species representatives | 93.93 | 93.93 | frag size=500
   | Genome ID | GCF_019378655.1 | GCF_020116755.1 | Read Length (RL) = 150
   | ANI to species representative | 99.27 | 97.09 |  
   | Genome size(GZ) | 6344682 | 6000464 |  
