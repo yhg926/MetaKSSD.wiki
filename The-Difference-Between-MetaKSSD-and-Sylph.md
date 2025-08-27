@@ -90,7 +90,7 @@ sylph profile v0.3-c200-gtdb-r214.syldb simulation_data.fastq
 ---
 
 
-When two closely related species co-exists in a sample, Sylph tend to be biased on certain configurations, e.g. when a metagenomic component genome has ANI with its representative genome lower while with higher relative abundance, comparing with its sister species counterpart, Sylph tends to underesitmate this species and overestimate its sister species counterpart (Table.2). MetaKSSD results,though may introduces noise a bit, the overall accuracy is much better.        
+When two closely related species co-exists in a sample, Sylph tend to be biased on certain configurations, e.g. If a metagenomic component genome has ANI to its representative genome lower than that of its sister species counterpart, Sylph tends to underesitmate its abundance and overestimate the abundance its sister species counterpart (Table.2). MetaKSSD results,though may introduces noise a bit, the overall accuracy is much better.        
 
 ### Table 2. MetaKSSD Versus Sylph when two closely related species co-exists
 
